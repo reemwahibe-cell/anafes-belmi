@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1766c2">
+<title>أنافس بعلمي | علوم الصف السادس</title>
+<style>
+:root{
+  --blue:#1766c2;--deep:#123d78;--sky:#eaf6ff;--mint:#dff7ed;--yellow:#fff0bd;
+  --pink:#ffe4ef;--purple:#eee8ff;--ink:#17324d;--muted:#698096;--white:#fff;
+  --shadow:0 12px 32px rgba(25,75,130,.12);--radius:24px
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Tahoma","Arial",sans-serif;color:var(--ink);background:
+ radial-gradient(circle at 8% 5%,#e5f5ff 0,transparent 25%),
+ radial-gradient(circle at 92% 22%,#fff1d3 0,transparent 22%),#f7fbff}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1160px;margin:auto;padding:20px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:52px;height:52px;border-radius:17px;background:linear-gradient(145deg,#1766c2,#48b6d9);display:grid;place-items:center;color:white;font-size:27px;box-shadow:0 8px 18px #1766c233}
+.brand h1{font-size:22px;margin:0;color:var(--deep)}
+.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.school-pill{background:#fff;border:1px solid #dceaf7;border-radius:999px;padding:10px 15px;color:var(--deep);font-weight:700;font-size:13px}
+.hero{margin-top:22px;display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:stretch}
+.hero-copy{background:linear-gradient(135deg,#1457a8,#2184d0);color:white;border-radius:30px;padding:34px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero-copy:after{content:"";position:absolute;width:250px;height:250px;border:35px solid #ffffff14;border-radius:50%;left:-80px;bottom:-140px}
+.kicker{display:inline-flex;background:#ffffff24;border:1px solid #ffffff3b;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:700}
+.hero-copy h2{font-size:clamp(30px,5vw,48px);line-height:1.25;margin:16px 0 10px}
+.hero-copy p{font-size:16px;line-height:1.9;color:#e6f4ff;max-width:580px;margin:0 0 20px}
+.primary{border:0;background:#ffcf52;color:#4d3600;padding:13px 22px;border-radius:15px;font-weight:900;box-shadow:0 7px 0 #dca52d;transition:.15s}
+.primary:active{transform:translateY(4px);box-shadow:0 3px 0 #dca52d}
+.hero-art{background:linear-gradient(145deg,#e9f7ff,#fff8e8);border-radius:30px;box-shadow:var(--shadow);padding:18px;display:grid;place-items:center;min-height:280px;position:relative;overflow:hidden}
+.hero-art .bubble{position:absolute;border-radius:50%;background:#fff9;width:74px;height:74px;top:20px;right:22px}
+.hero-art svg{width:100%;max-width:420px;height:auto;position:relative;z-index:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.stat{background:white;border:1px solid #e4eef7;border-radius:19px;padding:16px;display:flex;align-items:center;gap:12px;box-shadow:0 5px 15px #214b7510}
+.stat .ico{font-size:26px;width:45px;height:45px;display:grid;place-items:center;border-radius:14px;background:var(--sky)}
+.stat b{font-size:20px;color:var(--deep);display:block}
+.stat small{color:var(--muted);font-size:12px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:28px 2px 14px}
+.section-head h2{margin:0;font-size:23px;color:var(--deep)}
+.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.progress-wrap{background:#e4edf6;height:10px;border-radius:20px;overflow:hidden;margin-top:10px}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#18a77b,#54c7b0);border-radius:20px;transition:width .4s}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.level{border:2px solid transparent;border-radius:22px;background:#fff;padding:17px;text-align:right;box-shadow:0 7px 20px #204f7810;position:relative;transition:.18s;min-height:174px;display:flex;flex-direction:column}
+.level:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#b9ddf6}
+.level.done{border-color:#7ad4ad;background:linear-gradient(160deg,#fff,#f1fff8)}
+.level-top{display:flex;justify-content:space-between;align-items:center}
+.level-icon{font-size:28px;width:52px;height:52px;border-radius:17px;display:grid;place-items:center;background:var(--tint,#eaf6ff)}
+.week{font-size:11px;font-weight:800;color:var(--blue);background:#edf6ff;padding:6px 9px;border-radius:999px}
+.level h3{font-size:16px;margin:12px 0 6px;color:#164b84;line-height:1.5}
+.level p{font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 12px;flex:1}
+.level-foot{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px}
+.level-foot strong{color:#16835f}
+.badge-done{position:absolute;left:14px;top:14px;color:#16835f;font-size:17px}
+.info-strip{margin:22px 0;background:linear-gradient(110deg,#fff7db,#fff);border:1px solid #f4dfa1;border-radius:20px;padding:16px 18px;display:flex;gap:12px;align-items:center;color:#71510b;line-height:1.8;font-size:13px}
+footer{margin:30px 0 8px;text-align:center;color:var(--muted);font-size:12px;line-height:2;background:#fff;border:1px solid #e5eef6;border-radius:20px;padding:18px}
+footer strong{color:var(--deep)}
+/* modal */
+.overlay{position:fixed;inset:0;background:#0c2546b8;z-index:10;display:none;align-items:center;justify-content:center;padding:14px}
+.overlay.show{display:flex}
+.modal{background:#fff;border-radius:26px;width:min(720px,100%);max-height:92vh;overflow:auto;box-shadow:0 25px 80px #001a3b55}
+.modal-head{padding:20px 22px;background:linear-gradient(120deg,#eaf6ff,#f3fffa);border-radius:26px 26px 0 0;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.modal-head h2{margin:0;color:var(--deep);font-size:19px}
+.close{border:0;background:#fff;border-radius:50%;width:38px;height:38px;font-size:20px;color:#456}
+.modal-body{padding:22px}
+.qmeta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px;margin-bottom:12px}
+.qtrack{height:8px;background:#edf2f7;border-radius:20px;overflow:hidden;margin-bottom:22px}
+.qtrack span{display:block;height:100%;background:#26b68a;width:0;transition:.2s}
+.question{font-size:21px;line-height:1.8;color:#163f70;margin:10px 0 18px}
+.answers{display:grid;gap:10px}
+.answer{border:2px solid #e4edf6;background:#fbfdff;padding:14px 16px;border-radius:15px;text-align:right;color:#294b6b;font-weight:700;transition:.15s}
+.answer:hover:not(:disabled){border-color:#8cc7f1;background:#f0f8ff}
+.answer.correct{border-color:#28b47c;background:#eafff4;color:#08764d}
+.answer.wrong{border-color:#ef8b8b;background:#fff0f0;color:#a63d3d}
+.answer:disabled{cursor:default}
+.feedback{display:none;margin-top:15px;padding:14px;border-radius:16px;line-height:1.8;font-size:14px}
+.feedback.show{display:block}
+.feedback.good{background:#eafff4;color:#08764d}
+.feedback.bad{background:#fff5e7;color:#805313}
+.modal-actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.secondary{border:1px solid #d6e5f2;background:#fff;color:#315574;padding:12px 18px;border-radius:14px;font-weight:800}
+.next{border:0;background:var(--blue);color:white;padding:12px 20px;border-radius:14px;font-weight:800}
+.next:disabled{opacity:.35;cursor:not-allowed}
+.result{text-align:center;padding:12px 5px}
+.result .big{font-size:58px}
+.result h2{font-size:27px;color:var(--deep);margin:8px}
+.result p{color:var(--muted);line-height:1.8}
+.result-score{font-size:30px;color:#16835f;font-weight:900;margin:12px}
+.certificate{display:none}
+@media(max-width:780px){.hero{grid-template-columns:1fr}.hero-art{min-height:220px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.wrap{padding:13px}.hero-copy{padding:25px}.stats{gap:8px}.stat{padding:11px;gap:7px}.stat .ico{width:36px;height:36px;font-size:20px}.stat b{font-size:17px}.grid{grid-template-columns:1fr}.level{min-height:150px}.section-head h2{font-size:20px}.school-pill{font-size:11px}}
+@media print{body *{visibility:hidden}.certificate,.certificate *{visibility:visible}.certificate{display:block!important;position:absolute;inset:0;padding:55px;text-align:center;background:white;color:#17324d}.certificate h1{font-size:42px;color:#1766c2}.certificate .frame{border:8px double #e2b843;border-radius:25px;padding:45px;margin:20px}.certificate p{font-size:20px;line-height:2}}
+
+.student-panel{margin:20px 0;background:#fff;border:1px solid #dfebf5;border-radius:22px;padding:18px;box-shadow:0 7px 20px #204f7810}
+.student-panel-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;color:var(--deep);font-weight:900;font-size:18px}
+.student-select-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.student-select-row select{flex:1;min-width:220px;padding:13px 14px;border:2px solid #dceaf6;border-radius:14px;background:#f9fcff;color:#174878;font:inherit;font-weight:700}
+.student-hint{font-size:12px;color:var(--muted);line-height:1.8;margin:10px 0 0}
+.leaderboard{margin-top:20px;background:white;border:1px solid #e3edf6;border-radius:22px;padding:18px;box-shadow:0 7px 20px #204f7810}
+.leaderboard h3{margin:0 0 5px;color:var(--deep);font-size:19px}
+.leaderboard .sub{margin:0 0 13px;color:var(--muted);font-size:12px}
+.rank-table{width:100%;border-collapse:collapse;font-size:13px}
+.rank-table th,.rank-table td{padding:10px 8px;text-align:right;border-bottom:1px solid #edf2f7}
+.rank-table th{color:#55738d;background:#f5faff}
+.rank-table tr.me{background:#eaf7ff;font-weight:900;color:#1457a8}
+.rank-no{font-weight:900;color:#1766c2}
+.empty-board{padding:14px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:520px){.student-panel,.leaderboard{padding:14px}.rank-table{font-size:11px}.rank-table th,.rank-table td{padding:9px 5px}}
+
+
+.teacher-panel{margin:22px 0;padding:20px;background:#fff;border:1px solid #dceaf5;border-radius:20px;box-shadow:0 8px 24px #17466b0d}
+.teacher-actions{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+.teacher-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:14px 0}
+.teacher-card{background:#f2f8fd;border:1px solid #deebf5;border-radius:13px;padding:13px;text-align:center}
+.teacher-card b{display:block;font-size:23px;color:#1457a8}.teacher-card small{color:#5b7185}
+.teacher-report{overflow-x:auto}.teacher-report table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}.teacher-report th,.teacher-report td{padding:9px;border-bottom:1px solid #e6edf3;text-align:right}.teacher-report th{background:#f2f8fd;color:#315b7c}
+.teacher-report h3{margin:18px 0 8px;color:#174c78}.attempt-list{padding:0 18px}.attempt-list li{margin:7px 0;line-height:1.7}
+@media print{body{background:#fff!important}.topbar,.hero,.student-panel,.stats,#journey,.info-strip,footer,.overlay,.certificate,.teacher-actions{display:none!important}.teacher-panel{display:block!important;border:0;box-shadow:none;margin:0;padding:0}.teacher-report{overflow:visible}.teacher-report table{min-width:0;font-size:10px}.teacher-report th,.teacher-report td{padding:5px}.teacher-panel h2{font-size:20px}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">🔬</div>
+      <div><h1>أنافس بعلمي</h1><p>رحلة ممتعة في عالم العلوم • الصف السادس الابتدائي</p></div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="school-pill">🏫 مجمع عروى التعليمي</div><button class="secondary" id="soundToggle" type="button" onclick="toggleSound()" aria-pressed="true" title="تشغيل أو كتم الأصوات">🔊 الأصوات مفعّلة</button></div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="kicker">🚀 تحدّي العلماء الصغار</span>
+      <h2>هل أنتِ مستعدة<br>لتنافسي بعلمك؟</h2>
+      <p>افتحي بوابات المعرفة، أجيبي عن التحديات، اجمعي النجوم، وتقدّمي أسبوعًا بعد أسبوع في منهج العلوم.</p>
+      <button class="primary" onclick="document.getElementById('journey').scrollIntoView({behavior:'smooth'})">ابدئي المغامرة ✨</button>
+    </div>
+    <div class="hero-art">
+      <div class="bubble"></div>
+      <svg viewBox="0 0 480 300" role="img" aria-label="رسومات علمية كرتونية">
+        <circle cx="240" cy="150" r="112" fill="#d7efff"/>
+        <circle cx="90" cy="60" r="18" fill="#ffe08a"/><circle cx="395" cy="75" r="12" fill="#9de3c5"/>
+        <path d="M100 244h280" stroke="#b8d5e7" stroke-width="8" stroke-linecap="round"/>
+        <!-- book -->
+        <path d="M65 190q45-24 88 0v58q-43-24-88 0z" fill="#fff" stroke="#2368ad" stroke-width="5"/>
+        <path d="M153 190q45-24 88 0v58q-43-24-88 0z" fill="#f9ffff" stroke="#2368ad" stroke-width="5"/>
+        <path d="M153 190v58" stroke="#2368ad" stroke-width="4"/>
+        <path d="M80 204q30-12 57 0M80 218q30-12 57 0M170 204q30-12 57 0M170 218q30-12 57 0" stroke="#8cc9e9" stroke-width="4" stroke-linecap="round"/>
+        <!-- microscope -->
+        <path d="M278 65l30-20 42 55-30 22z" fill="#5a91c9" stroke="#1d568f" stroke-width="5"/>
+        <path d="M327 112q25 30 7 61" fill="none" stroke="#1d568f" stroke-width="12" stroke-linecap="round"/>
+        <path d="M278 171h90q-4 34-45 34t-45-34" fill="#69c9b4" stroke="#208d7c" stroke-width="5"/>
+        <path d="M302 205v24h72" fill="none" stroke="#1d568f" stroke-width="10" stroke-linecap="round"/>
+        <path d="M285 232h112" stroke="#1d568f" stroke-width="11" stroke-linecap="round"/>
+        <circle cx="322" cy="151" r="10" fill="#ffd66e"/>
+        <!-- plant -->
+        <path d="M410 230v-68" stroke="#278d5c" stroke-width="8" stroke-linecap="round"/>
+        <path d="M410 194q-43-38-50-3 20 27 50 3M410 178q8-44 42-31-1 29-42 31" fill="#69c98c" stroke="#278d5c" stroke-width="4"/>
+        <path d="M385 230h52l-7 20h-38z" fill="#f6a65d" stroke="#b86a35" stroke-width="4"/>
+        <!-- atom -->
+        <ellipse cx="245" cy="85" rx="30" ry="12" fill="none" stroke="#ed9e44" stroke-width="4" transform="rotate(35 245 85)"/>
+        <ellipse cx="245" cy="85" rx="30" ry="12" fill="none" stroke="#ed9e44" stroke-width="4" transform="rotate(-35 245 85)"/>
+        <circle cx="245" cy="85" r="7" fill="#ed9e44"/>
+        <!-- stars -->
+        <path d="M45 120l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z" fill="#ffcc52"/>
+        <path d="M420 120l4 9 10 1-8 6 2 10-8-5-8 5 2-10-8-6 10-1z" fill="#ffcc52"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="student-panel">
+    <div class="student-panel-head">👩‍🔬 اختاري اسمك وابدئي التحدّي</div>
+    <div class="student-select-row">
+      <select id="studentSelect" onchange="selectStudent(this.value)" aria-label="اختيار اسم الطالبة">
+        <option value="">— اختاري اسم الطالبة من القائمة —</option>
+      </select>
+      <span class="school-pill" id="studentWelcome">بانتظار اختيار الاسم</span>
+    </div>
+    <p class="student-hint">تُحفظ الأسماء والنتائج على هذا الآيباد فقط. استخدمي المتصفح نفسه كل مرة، ولا تمسحي بيانات Safari.</p>
+    <p class="student-hint" id="cloudStatus" role="status">🔒 الحفظ محلي على هذا الآيباد فقط</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><div class="ico">⭐</div><div><b id="points">0</b><small>نقاطك العلمية</small></div></div>
+    <div class="stat"><div class="ico">🏅</div><div><b id="completed">0 / 19</b><small>مراحل مكتملة</small></div></div>
+    <div class="stat"><div class="ico">🔥</div><div><b id="rank">اختاري اسمك</b><small>رتبتك العلمية</small></div></div>
+  </section>
+
+  <section id="journey">
+    <div class="section-head">
+      <div><h2>🗺️ خريطة المنافسة العلمية</h2><p>19 أسبوعًا بحسب توزيع المنهج المرفق، من التهيئة حتى الاختبارات النهائية.</p></div>
+      <button class="secondary" onclick="resetProgress()">إعادة تقدمي ↺</button>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="grid" id="levels"></div>
+    <div class="leaderboard">
+      <h3>🏆 لوحة شرف العالمات الصغيرات</h3>
+      <p class="sub">ترتيب الطالبات حسب مجموع النقاط المحفوظة على هذا الآيباد.</p>
+      <div id="leaderboardBody" class="empty-board">اختاري اسمك وابدئي التحدّي لتظهر النتائج هنا.</div>
+    </div>
+  </section>
+
+  <section class="teacher-panel" id="teacherPanel">
+    <div class="section-head"><div><h2>📊 سجل المعلمة وتحليل النتائج</h2><p>ملخص محفوظ على هذا الآيباد، ويمكن طباعته أو تصديره لمشاركته مع المديرة.</p></div></div>
+    <div class="teacher-actions">
+      <button class="primary" onclick="renderTeacherReport()">تحديث التحليل</button>
+      <button class="secondary" onclick="exportCSV()">تنزيل Excel (CSV)</button>
+      <button class="secondary" onclick="exportBackup()">نسخة احتياطية</button>
+      <button class="secondary" onclick="document.getElementById('backupFile').click()">استعادة نسخة</button>
+      <button class="secondary" onclick="printTeacherReport()">طباعة / PDF للمديرة</button>
+      <input id="backupFile" type="file" accept="application/json,.json" style="display:none" onchange="importBackup(event)">
+    </div>
+    <div id="teacherSummary" class="teacher-summary"></div>
+    <div id="teacherReport" class="teacher-report"></div>
+    <p class="student-hint">تنبيه: البيانات محفوظة في تخزين Safari على هذا الجهاز والمتصفح فقط. صدّري نسخة احتياطية بانتظام، خصوصًا قبل تحديث الجهاز أو مسح بيانات المتصفح.</p>
+  </section>
+  <div class="info-strip">💡 <span><strong>طريقة اللعب:</strong> اختاري اسمك أولًا، ثم افتحي الأسبوع. أجيبي عن الأسئلة الخمسة، واحصلي على 10 نقاط لكل إجابة صحيحة، مع تصحيح فوري وشرح مبسّط. تُحفظ المحاولات وتحليل الأداء على هذا الآيباد.</span></div>
+  <footer>
+    <strong>إعداد المعلمة: ريم الوهيبي</strong><br>
+    مديرة المدرسة: غلباء العتيبي &nbsp; | &nbsp; الوكيلة: فايزة مثيب<br>
+    <strong>مجمع عروى التعليمي</strong> • معًا نتعلم، نتحدى، ونبدع 🌱
+  </footer>
+</div>
+
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-head"><h2 id="modalTitle">تحدّي الأسبوع</h2><button class="close" onclick="closeModal()" aria-label="إغلاق">×</button></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+<div class="certificate" id="certificate">
+  <div class="frame">
+    <div style="font-size:55px">🏆 🔬 ⭐</div>
+    <h1>شهادة عالمة متميزة</h1>
+    <p>تُمنح هذه الشهادة للطالبة</p>
+    <h2 id="certificateStudent" style="font-size:32px">اسم الطالبة</h2>
+    <p>لإكمالها مراحل لعبة <strong>أنافس بعلمي</strong><br>في مادة العلوم للصف السادس الابتدائي.</p>
+    <p>مجمع عروى التعليمي</p>
+    <p style="font-size:16px">المعلمة: ريم الوهيبي</p>
+    <p style="font-size:15px">المديرة: غلباء العتيبي &nbsp; | &nbsp; الوكيلة: فايزة مثيب</p>
+  </div>
+</div>
+
+<script>
+// أصوات تفاعلية بسيطة تُولّد داخل المتصفح، دون ملفات صوتية خارجية.
+let soundEnabled = true;
+let audioContext = null;
+function playTone(kind){
+  if(!soundEnabled) return;
+  try{
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if(!AudioCtx) return;
+    if(!audioContext) audioContext = new AudioCtx();
+    if(audioContext.state === 'suspended') audioContext.resume();
+    const now = audioContext.currentTime;
+    const notes = kind === 'correct' ? [660,880] : kind === 'wrong' ? [260,190] : kind === 'finish' ? [523,659,784,1046] : [440];
+    notes.forEach((freq,i)=>{
+      const osc=audioContext.createOscillator(), gain=audioContext.createGain();
+      osc.type = kind === 'wrong' ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(freq, now+i*0.13);
+      gain.gain.setValueAtTime(0.0001,now+i*0.13);
+      gain.gain.exponentialRampToValueAtTime(0.12,now+i*0.13+0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001,now+i*0.13+0.19);
+      osc.connect(gain);gain.connect(audioContext.destination);
+      osc.start(now+i*0.13);osc.stop(now+i*0.13+0.21);
+    });
+  }catch(e){/* الصوت تحسين اختياري ولا يؤثر في عمل اللعبة */}
+}
+function toggleSound(){
+  soundEnabled=!soundEnabled;
+  const b=document.getElementById('soundToggle');
+  if(b){b.textContent=soundEnabled?'🔊 الأصوات مفعّلة':'🔇 الأصوات مكتومة';b.setAttribute('aria-pressed',String(soundEnabled));}
+  if(soundEnabled) playTone('tap');
+}
+
+let roster = ["العنود بنت فارس بن العتيبي", "أميره بنت ناجي بن المقاطي", "حنان بنت حزمي بن العتيبي", "دانه بنت سلطان بن العتيبي", "ريم بنت محمد بن المقاطي العتيبي", "ريهام بنت عويض بن المقاطي العتيبي", "شجن غانم عبدالله", "شوق بنت تركي بن المقاطي العتيبي", "صالحه بنت يوسف بن المقاطي العتيبي", "غنى بنت مدراس بن المقاطي العتيبي", "غيداء بنت قعدان بن المقاطي العتيبي", "فجر بنت فريح بن المقاطي", "كادي بنت زويد بن المقاطي العتيبي", "مشاعل بنت عمران العصيمي", "موضي بنت محمد بن المقاطي العتيبي", "نوره بنت نايف بن المقاطي العتيبي", "هيا بنت شبيب بن العتيبي المقاطي", "وريف مشعل العتيبي"];
+const levels = [{"w":1,"icon":"🧭","t":"التهيئة: الطريقة العلمية والمهارات العلمية","d":"الملاحظة والفرضية والمتغيرات والقياس والاستقصاء","c":"#eaf6ff","q":[{"q":"ما أول خطوة تساعد الباحثة على دراسة ظاهرة علمية؟","o":["ملاحظة الظاهرة وتحديد سؤال","تغيير جميع العوامل","كتابة النتيجة قبل التجربة","تجاهل البيانات"],"a":0,"e":"تبدأ الدراسة العلمية عادةً بملاحظة ظاهرة أو مشكلة وصياغة سؤال عنها."},{"q":"أي عبارة تمثل فرضية علمية؟","o":["النبات جميل","انتهت التجربة","أعتقد أن النبات الذي يحصل على ضوء أكثر سينمو أسرع، ويمكن اختبار ذلك","كل النباتات متشابهة"],"a":2,"e":"الفرضية توقع أو تفسير قابل للاختبار."},{"q":"ما الأداة الأنسب لقياس كتلة جسم؟","o":["الميزان","الساعة","المسطرة","الترمومتر"],"a":0,"e":"يستخدم الميزان لقياس الكتلة، بينما تقيس المسطرة الطول والساعة الزمن."},{"q":"في تجربة أثر الضوء في نمو النبات، ما المتغير الذي نغيّره عمدًا؟","o":["نوع المسطرة","كمية الضوء","اسم الطالبة","لون الطاولة"],"a":1,"e":"المتغير المستقل هو العامل الذي تغيّره الباحثة عمدًا، وهنا كمية الضوء."},{"q":"لماذا نكرر التجربة ونثبت العوامل الأخرى؟","o":["لتغيير السؤال","لإخفاء النتائج","لجعل الاختبار عادلاً وزيادة موثوقية النتائج","لمنع تسجيل البيانات"],"a":2,"e":"تثبيت العوامل الأخرى والتكرار يساعدان على مقارنة عادلة ونتائج أكثر موثوقية."}]},{"w":2,"icon":"🔬","t":"الخلايا: نظرية الخلية وتعليمات السلامة","d":"مفهوم الخلية ومبادئ نظرية الخلية والعمل الآمن في المختبر","c":"#e5f8f1","q":[{"q":"ما الوحدة الأساسية في بناء المخلوقات الحية؟","o":["العضو","الجهاز","النسيج","الخلية"],"a":3,"e":"الخلية هي وحدة البناء والوظيفة الأساسية في المخلوقات الحية."},{"q":"أي عبارة من نظرية الخلية؟","o":["كل الخلايا كبيرة ومرئية","تتكون المخلوقات الحية من خلية أو أكثر","الخلايا لا تنشأ من خلايا سابقة","الخلايا توجد في النبات فقط"],"a":1,"e":"من مبادئ نظرية الخلية أن جميع المخلوقات الحية تتكون من خلية أو أكثر."},{"q":"ماذا تقول نظرية الخلية عن نشأة الخلايا؟","o":["تنشأ من مواد غير حية دائمًا","توجد خارج المخلوقات الحية فقط","تنشأ من خلايا موجودة سابقًا","لا تنقسم أبدًا"],"a":2,"e":"تنشأ الخلايا الجديدة من خلايا موجودة سابقًا عن طريق الانقسام."},{"q":"إذا انسكبت مادة في المختبر، فما التصرف الصحيح؟","o":["أتجاهلها","أخبر المعلمة فورًا وأتبع تعليماتها","ألمسها وأشمها","أخلطها بمادة أخرى"],"a":1,"e":"إبلاغ المعلمة واتباع تعليماتها من قواعد السلامة الأساسية."},{"q":"كيف تتعاملين مع شريحة زجاجية مكسورة؟","o":["أدفعها إلى الأرض","أجمعها بيدي","أخبر المعلمة ولا ألمس الزجاج المكسور","أخفيها"],"a":2,"e":"الزجاج المكسور قد يسبب جروحًا؛ لا تلمسيه وأبلغي المعلمة."}]},{"w":3,"icon":"🌱","t":"الخلايا: الخلية النباتية والخلية الحيوانية","d":"أجزاء الخلية وأوجه الشبه والاختلاف بين الخليتين","c":"#e8f8e9","q":[{"q":"ما التركيب الذي يحيط بالخلية وينظم دخول المواد وخروجها؟","o":["الجدار فقط","الفجوة","الغشاء الخلوي","النواة"],"a":2,"e":"الغشاء الخلوي ينظم مرور المواد من الخلية وإليها."},{"q":"أي تركيب يوجد في الخلية النباتية ولا يوجد عادةً في الخلية الحيوانية؟","o":["الغشاء الخلوي","النواة","السيتوبلازم","الجدار الخلوي"],"a":3,"e":"الجدار الخلوي يمنح الخلية النباتية الدعامة والحماية."},{"q":"ما وظيفة النواة؟","o":["التحكم في أنشطة الخلية واحتواء المادة الوراثية","امتصاص الماء من التربة","صنع ضوء الشمس","هضم الطعام خارج الجسم"],"a":0,"e":"تحتوي النواة على المادة الوراثية وتتحكم في أنشطة الخلية."},{"q":"أي عضية تمكّن الخلية النباتية من القيام بالبناء الضوئي؟","o":["الغشاء الخلوي","البلاستيدات الخضراء","الميتوكوندريا","النواة"],"a":1,"e":"تحتوي البلاستيدات الخضراء على اليخضور وتلتقط الطاقة الضوئية."},{"q":"ما المادة الهلامية التي توجد فيها عضيات الخلية؟","o":["الجدار الخلوي","السيتوبلازم","الكلوروفيل","الهواء"],"a":1,"e":"السيتوبلازم مادة تملأ الخلية وتوجد فيها العضيات."}]},{"w":4,"icon":"🧬","t":"الخلية والوراثة: انقسام الخلايا","d":"النمو وتجديد الخلايا والانقسام الخلوي","c":"#f0eaff","q":[{"q":"لماذا تنقسم خلايا الجسم؟","o":["لصنع التربة","للنمو وتعويض الخلايا التالفة","لإيقاف جميع الوظائف","لتغيير نوع الجسم"],"a":1,"e":"يساعد الانقسام الخلوي على النمو وتعويض الخلايا القديمة أو التالفة."},{"q":"ما الناتج المعتاد للانقسام المتساوي؟","o":["خليتان بنتان","ثماني خلايا دائمًا","لا تنتج خلايا","خلية واحدة فقط"],"a":0,"e":"ينتج عن الانقسام المتساوي خليتان بنتان تحملان عادةً معلومات وراثية متماثلة."},{"q":"أين توجد الكروموسومات في الخلية حقيقية النواة؟","o":["الغشاء الخارجي","الجدار الخلوي","النواة","الفجوة فقط"],"a":2,"e":"توجد الكروموسومات في النواة وتحمل المادة الوراثية."},{"q":"أي مثال يوضح دور انقسام الخلايا في الإصلاح؟","o":["تبخر الماء","تكوّن السحب","التئام جرح الجلد","ذوبان الملح"],"a":2,"e":"تتكون خلايا جديدة تساعد على تعويض الخلايا المتضررة عند التئام الجروح."},{"q":"ما العلاقة بين DNA والكروموسومات؟","o":["تحتوي الكروموسومات على DNA","الكروموسومات ماء","لا علاقة بينهما","DNA هو غشاء الخلية"],"a":0,"e":"الكروموسومات تراكيب تحتوي على DNA الذي يحمل المعلومات الوراثية."}]},{"w":5,"icon":"👨‍👩‍👧","t":"الخلية والوراثة: الوراثة والصفات","d":"الصفات الوراثية والمكتسبة وانتقال المعلومات الوراثية","c":"#fff0e6","q":[{"q":"ما المقصود بالصفة الوراثية؟","o":["صفة تنتقل من الآباء إلى الأبناء","لون الملابس","مهارة نتعلمها في المدرسة فقط","أثر حادث يحدث خلال الحياة"],"a":0,"e":"الصفة الوراثية تنتقل عبر المعلومات الوراثية من جيل إلى آخر."},{"q":"أي مما يأتي مثال على صفة مكتسبة؟","o":["لون العين الموروث","فصيلة الدم","ندبة بسبب جرح","شكل وراثي للشعر"],"a":2,"e":"الندبة تنتج عن إصابة خلال الحياة ولا تُورث من الوالدين."},{"q":"ما الذي يحمل المعلومات الوراثية؟","o":["الأكسجين","الماء","DNA","النشا"],"a":2,"e":"يحمل DNA التعليمات الوراثية التي تسهم في تحديد صفات المخلوق الحي."},{"q":"ما الوحدة التي تُعد جزءًا من DNA وتحمل معلومات صفة؟","o":["العضو","الجهاز","النسيج","الجين"],"a":3,"e":"الجين جزء من DNA يحمل معلومات وراثية لصفة أو وظيفة معينة."},{"q":"لماذا قد يختلف الأبناء عن بعضهم في بعض الصفات؟","o":["لأن جميعهم نسخة متطابقة","لأن الصفات لا تتأثر بالوراثة","لأنهم لا يرثون أي معلومات","لأنهم يرثون تراكيب مختلفة من الصفات من الوالدين"],"a":3,"e":"يرث الأبناء مجموعات من المعلومات الوراثية من الوالدين، لذلك قد تظهر بينهم اختلافات."}]},{"w":6,"icon":"📝","t":"مراجعة الخلية والوراثة","d":"مراجعة موضوعات الأسابيع 1–5","c":"#fff4d7","q":[{"q":"ما أصغر وحدة بنائية في المخلوق الحي؟","o":["الجهاز","الخلية","النسيج","العضو"],"a":1,"e":"الخلية هي الوحدة الأساسية لبناء المخلوقات الحية."},{"q":"أي تركيب يميز الخلية النباتية؟","o":["الغشاء الخلوي","النواة","الجدار الخلوي","السيتوبلازم"],"a":2,"e":"للخلية النباتية جدار خلوي، وتحتوي خلاياها الخضراء على بلاستيدات خضراء."},{"q":"ما فائدة انقسام الخلايا؟","o":["إزالة المادة الوراثية","إيقاف النمو","منع تكوّن خلايا جديدة","النمو وتعويض التالف"],"a":3,"e":"يسهم الانقسام الخلوي في نمو الجسم وتجديد خلاياه."},{"q":"أي مما يأتي صفة مكتسبة؟","o":["لون العينين الموروث","تعلم ركوب الدراجة","فصيلة الدم","صفة وراثية في الشعر"],"a":1,"e":"تعلم ركوب الدراجة مهارة مكتسبة وليست صفة تنتقل بالوراثة."},{"q":"ما التصرف الأكثر أمانًا في المختبر؟","o":["اتباع تعليمات المعلمة وعدم تذوق المواد","خلط المواد دون إذن","الجري بين الطاولات","تذوق المواد"],"a":0,"e":"اتباع قواعد السلامة يحمي الطالبة وزميلاتها."}]},{"w":7,"icon":"🌿","t":"عمليات الحياة في النباتات: عمليات الحياة في النباتات","d":"التغذية والنقل والامتصاص والنتح في النبات","c":"#e5f8e8","q":[{"q":"ما العملية التي يصنع النبات فيها غذاءه؟","o":["الإخراج فقط","الهضم","التكاثف","البناء الضوئي"],"a":3,"e":"يصنع النبات غذاءه بعملية البناء الضوئي باستخدام الضوء والماء وثاني أكسيد الكربون."},{"q":"ما المواد اللازمة للبناء الضوئي؟","o":["النيتروجين والظلام","الماء وثاني أكسيد الكربون والضوء","السكر والملح فقط","الأكسجين والتربة فقط"],"a":1,"e":"تحتاج النباتات إلى الماء وثاني أكسيد الكربون والطاقة الضوئية لصنع الغذاء."},{"q":"ما وظيفة الجذور الأساسية؟","o":["امتصاص الماء والأملاح وتثبيت النبات","إنتاج الضوء","صنع البذور فقط","التقاط الصوت"],"a":0,"e":"تمتص الجذور الماء والأملاح من التربة وتثبت النبات."},{"q":"ما وظيفة الساق؟","o":["دعم النبات ونقل الماء والغذاء","هضم الحشرات دائمًا","امتصاص الضوء من التربة","تكوين التربة"],"a":0,"e":"تدعم الساق أجزاء النبات وتساعد في نقل الماء والمواد الغذائية."},{"q":"ما المقصود بالنتح؟","o":["فقد الماء من أجزاء النبات، خاصة الأوراق، على هيئة بخار","امتصاص الغذاء من الحيوان","تكوين الصخور","انقسام الجذر"],"a":0,"e":"النتح هو فقد الماء من النبات على هيئة بخار، ويحدث غالبًا عبر الثغور."}]},{"w":8,"icon":"🦠","t":"عمليات الحياة في المخلوقات الحية الدقيقة","d":"التعرّف على المخلوقات الدقيقة وأدوارها في البيئة والحياة","c":"#e8f4ff","q":[{"q":"ما الأداة التي تساعد على رؤية كثير من المخلوقات الحية الدقيقة؟","o":["الميزان","المسطرة","البوصلة","المجهر"],"a":3,"e":"يكبّر المجهر الأجسام الدقيقة التي لا تُرى بوضوح بالعين المجردة."},{"q":"أي مما يأتي مخلوق حي دقيق؟","o":["البكتيريا","الفيل","النخلة","الصقر"],"a":0,"e":"البكتيريا مخلوقات حية دقيقة، ومعظمها لا يُرى بالعين المجردة."},{"q":"كيف تفيد بعض المخلوقات الدقيقة البيئة؟","o":["تمنع دورة المواد","توقف نمو النباتات كلها","تحلل بقايا المخلوقات الحية","تزيل الأكسجين دائمًا"],"a":2,"e":"تعمل بعض المخلوقات الدقيقة محللات، فتفكك البقايا وتعيد المواد إلى البيئة."},{"q":"أي استخدام مفيد لبعض أنواع البكتيريا؟","o":["المساعدة في صناعة بعض الأغذية","إحداث المرض دائمًا","تحويل الماء إلى صخر","منع التخمر"],"a":0,"e":"تُستخدم أنواع نافعة من البكتيريا في صناعة بعض الأغذية والمنتجات."},{"q":"ما السلوك الذي يقلل انتقال بعض الميكروبات المسببة للمرض؟","o":["مشاركة الأدوات الشخصية دائمًا","لمس الوجه بيدين متسختين","غسل اليدين بالماء والصابون","ترك الطعام مكشوفًا"],"a":2,"e":"غسل اليدين والنظافة الشخصية يساعدان على تقليل انتقال الميكروبات."}]},{"w":9,"icon":"❤️","t":"عمليات الحياة في الإنسان والحيوانات: الهضم والإخراج والتنفس والدوران","d":"أجهزة الجسم ووظائفها وتكاملها","c":"#ffe9ed","q":[{"q":"أين يبدأ هضم الطعام؟","o":["الرئتان","القلب","الفم","الأمعاء الغليظة"],"a":2,"e":"يبدأ الهضم في الفم بالمضغ وامتزاج الطعام باللعاب."},{"q":"أين يتم امتصاص معظم المواد الغذائية المهضومة؟","o":["المريء","الكليتان","القصبة الهوائية","الأمعاء الدقيقة"],"a":3,"e":"تُمتص معظم المغذيات عبر جدار الأمعاء الدقيقة إلى الدم."},{"q":"ما الوظيفة الأساسية للرئتين؟","o":["تنقية البول","ضخ الدم","هضم الطعام","تبادل الأكسجين وثاني أكسيد الكربون"],"a":3,"e":"تتم في الرئتين عملية تبادل الغازات؛ يدخل الأكسجين ويخرج ثاني أكسيد الكربون."},{"q":"ما وظيفة القلب؟","o":["إنتاج العصارات الهضمية","تحريك العظام مباشرة","ضخ الدم إلى أنحاء الجسم","ترشيح البول"],"a":2,"e":"يضخ القلب الدم عبر الأوعية الدموية إلى أجزاء الجسم."},{"q":"ما العضوان اللذان ينقيان الدم من كثير من الفضلات ويكوّنان البول؟","o":["العينان","الكليتان","الأذنان","الرئتان"],"a":1,"e":"ترشح الكليتان الدم وتساعدان على التخلص من الفضلات والماء الزائد في البول."}]},{"w":10,"icon":"🦴","t":"عمليات الحياة في الإنسان والحيوانات: الحركة والإحساس","d":"الجهاز الهيكلي والعضلي والعصبي والحواس","c":"#f0eaff","q":[{"q":"ما الذي يعمل مع العضلات لإحداث حركة الجسم؟","o":["العظام والمفاصل","الشعر","الأظافر","الأسنان فقط"],"a":0,"e":"تعمل العضلات مع العظام والمفاصل لإحداث الحركة."},{"q":"ما وظيفة المفاصل؟","o":["تنقل الهواء للرئتين","تهضم الطعام","تسمح بالتقاء العظام وتسهّل الحركة","تصنع الدم دائمًا"],"a":2,"e":"تربط المفاصل بين العظام وتسمح بحركة أجزاء الجسم."},{"q":"أي جهاز يستقبل المعلومات وينسق الاستجابة؟","o":["الجهاز الدوري فقط","الجهاز الهضمي","الجهاز العصبي","الجهاز الإخراجي"],"a":2,"e":"يستقبل الجهاز العصبي المعلومات من الحواس وينسق استجابات الجسم."},{"q":"أي عضو مسؤول عن الإبصار؟","o":["الأنف","الأذن","الجلد","العين"],"a":3,"e":"تستقبل العين الضوء وتساعدنا على الرؤية."},{"q":"سحب اليد بسرعة عند لمس جسم ساخن مثال على:","o":["بناء ضوئي","استجابة انعكاسية سريعة","عملية هضم","دوران الدم فقط"],"a":1,"e":"الاستجابة الانعكاسية سريعة وتساعد على حماية الجسم من الأذى."}]},{"w":11,"icon":"🧠","t":"مراجعة عمليات الحياة","d":"مراجعة النباتات والمخلوقات الدقيقة وأجهزة الإنسان والحيوانات","c":"#fff4d7","q":[{"q":"أي جزء من النبات يمتص الماء من التربة؟","o":["الثمرة","الزهرة","الورقة فقط","الجذر"],"a":3,"e":"تمتص الجذور الماء والأملاح من التربة."},{"q":"ما وظيفة الجهاز الدوري؟","o":["استقبال الأصوات","هضم الطعام","نقل الدم والمواد في الجسم","دعم الجسم فقط"],"a":2,"e":"ينقل الجهاز الدوري الأكسجين والمغذيات والفضلات عبر الدم."},{"q":"ما الجهاز الذي يخلّص الجسم من كثير من الفضلات في البول؟","o":["الجهاز العضلي","الجهاز الهيكلي","الجهاز الإخراجي","الجهاز الحسي"],"a":2,"e":"تساعد الكليتان وأجزاء الجهاز الإخراجي على التخلص من الفضلات."},{"q":"ما الأداة المناسبة لمشاهدة البكتيريا؟","o":["المخبار","المجهر","الميزان","التلسكوب"],"a":1,"e":"المجهر يكبّر المخلوقات الدقيقة."},{"q":"أي جهاز ينسق الاستجابة للمؤثرات؟","o":["العصبي","التنفسي","الهضمي","الإخراجي"],"a":0,"e":"الجهاز العصبي يستقبل المعلومات ويعالجها وينسق الاستجابة."}]},{"w":12,"icon":"🕸️","t":"الأنظمة البيئية: السلاسل والشبكات الغذائية وهرم الطاقة","d":"المنتجات والمستهلكات والمحللات وانتقال الطاقة","c":"#e7f8f2","q":[{"q":"ما الكائن الذي يصنع غذاءه بنفسه ويبدأ به كثيرًا من السلاسل الغذائية؟","o":["المحلل فقط","المستهلك","المفترس","المنتِج"],"a":3,"e":"المنتجات مثل النباتات تصنع غذاءها وتوفر الطاقة لبقية مستويات السلسلة."},{"q":"ماذا يوضح السهم في السلسلة الغذائية؟","o":["عمر الكائن","اتجاه انتقال الطاقة","حجم الكائن","اتجاه حركة الرياح"],"a":1,"e":"يشير السهم من الكائن الذي يُؤكل إلى الكائن الذي يحصل على الطاقة."},{"q":"ما دور المحللات؟","o":["استهلاك الصخور فقط","صنع ضوء الشمس","منع تحلل البقايا","تحليل بقايا الكائنات وإعادة المواد للبيئة"],"a":3,"e":"تحلل المحللات بقايا المخلوقات وتعيد المواد إلى النظام البيئي."},{"q":"ما الفرق بين السلسلة الغذائية والشبكة الغذائية؟","o":["السلسلة تضم كل العلاقات الممكنة","الشبكة لا تضم كائنات حية","لا يوجد فرق","الشبكة تضم سلاسل غذائية مترابطة"],"a":3,"e":"الشبكة الغذائية تمثل عدة سلاسل غذائية متداخلة في النظام البيئي."},{"q":"ماذا يحدث للطاقة المتاحة عادةً كلما صعدنا في هرم الطاقة؟","o":["تتحول إلى تربة","تزداد دائمًا","تبقى ثابتة تمامًا","تقل"],"a":3,"e":"تتناقص الطاقة المتاحة عند الانتقال إلى مستوى غذائي أعلى."}]},{"w":13,"icon":"🏞️","t":"الأنظمة البيئية: مقارنة الأنظمة البيئية","d":"العوامل الحية وغير الحية وتنوع البيئات والتكيف","c":"#eaf6ff","q":[{"q":"أي مما يأتي عامل غير حي في النظام البيئي؟","o":["الشجرة","الماء","الأرنب","الفطر"],"a":1,"e":"الماء والهواء والضوء ودرجة الحرارة عوامل غير حية."},{"q":"أي مما يأتي عامل حي؟","o":["درجة الحرارة","النبات","الصخر","ضوء الشمس"],"a":1,"e":"النبات مخلوق حي، أما الصخر والضوء ودرجة الحرارة فعوامل غير حية."},{"q":"لماذا تختلف الأنظمة البيئية من مكان إلى آخر؟","o":["لعدم وجود عوامل غير حية","لأن جميعها متطابقة","لأن الكائنات لا تتأثر بالبيئة","لاختلاف المناخ والماء والتربة والكائنات"],"a":3,"e":"تختلف الأنظمة البيئية بسبب اختلاف الظروف والعوامل الحية وغير الحية."},{"q":"أي بيئة تتميز عادةً بقلة الأمطار؟","o":["البيئة النهرية","الغابة المطيرة","الصحراء","المستنقع"],"a":2,"e":"تتميز البيئات الصحراوية بقلة الأمطار وندرة الماء مقارنة ببيئات أخرى."},{"q":"ما المقصود بالتكيف؟","o":["انعدام الصفات","صفة أو سلوك يساعد المخلوق على البقاء في بيئته","تغيير البيئة كلها","انتقال الطاقة في المصباح"],"a":1,"e":"التكيف يساعد المخلوق الحي على العيش والتكاثر في ظروف بيئته."}]},{"w":14,"icon":"🪴","t":"موارد الأرض والحفاظ عليها: التربة","d":"مكونات التربة وخصائصها وتكوّنها وحمايتها","c":"#fff0df","q":[{"q":"مم تتكون التربة غالبًا؟","o":["ماء فقط","هواء فقط","زجاج وبلاستيك فقط","فتات صخور ومواد عضوية وماء وهواء"],"a":3,"e":"تتكون التربة من مواد معدنية ومواد عضوية وماء وهواء."},{"q":"ما اسم المادة العضوية المتحللة التي تزيد خصوبة التربة؟","o":["الدبال","الحصى","الملح","الرمل"],"a":0,"e":"الدبال ينتج من تحلل بقايا المخلوقات الحية ويساعد على خصوبة التربة."},{"q":"أي نوع من التربة يسمح بمرور الماء بسرعة أكبر غالبًا؟","o":["الطينية","الرملية","المتجمدة","الصلبة الصخرية"],"a":1,"e":"تسمح المسامات الأكبر بين حبيبات الرمل بمرور الماء بسرعة أكبر."},{"q":"ما المقصود بتعرية التربة؟","o":["زيادة الدبال فقط","امتصاص الجذور للماء","تكوين البذور","نقل التربة من مكانها بفعل الماء أو الرياح"],"a":3,"e":"التعرية هي نقل فتات التربة والصخور بفعل عوامل مثل الماء والرياح."},{"q":"أي ممارسة تساعد على الحد من انجراف التربة؟","o":["زراعة النباتات والمحافظة على الغطاء النباتي","زيادة قطع الأشجار","ترك التربة مكشوفة","إزالة جميع النباتات"],"a":0,"e":"تثبت جذور النباتات التربة وتقلل انجرافها."}]},{"w":15,"icon":"💧","t":"موارد الأرض والحفاظ عليها: حماية الموارد","d":"الموارد الطبيعية وترشيد الاستهلاك والحفاظ على الماء والطاقة","c":"#e5f8f1","q":[{"q":"أي مما يأتي مورد متجدد؟","o":["النفط","ضوء الشمس","الغاز الطبيعي","الفحم"],"a":1,"e":"يتجدد ضوء الشمس باستمرار، أما الوقود الأحفوري فيحتاج زمنًا طويلًا جدًا لتكوّنه."},{"q":"أي مورد يعد غير متجدد؟","o":["الرياح","الطاقة الشمسية","ضوء الشمس","النفط"],"a":3,"e":"النفط من الوقود الأحفوري، ومخزونه محدود ويتكون خلال ملايين السنين."},{"q":"ما التصرف الذي يساعد على ترشيد الماء؟","o":["تجاهل التسرب","ترك الماء جاريًا","إغلاق الصنبور عند عدم الحاجة","غسل مكان صغير بكمية كبيرة"],"a":2,"e":"إغلاق الصنبور وإصلاح التسربات يقللان هدر الماء."},{"q":"ما المقصود بإعادة التدوير؟","o":["معالجة مواد مستعملة لإنتاج مواد أو منتجات جديدة","رمي المواد في الشارع","استهلاك مواد أكثر","حرق النفايات كلها"],"a":0,"e":"إعادة التدوير تقلل النفايات وتساعد على الاستفادة من المواد."},{"q":"أي ترتيب يعبّر عن ممارسات تقليل النفايات؟","o":["احرقي كل النفايات","اخلطي المواد الخطرة بالطعام","استهلكي أكثر ثم ارمي","قللي الاستهلاك ثم أعيدي الاستخدام والتدوير"],"a":3,"e":"تقليل الاستهلاك وإعادة الاستخدام والتدوير وسائل للمحافظة على الموارد."}]},{"w":16,"icon":"♻️","t":"موارد الأرض والحفاظ عليها: حماية الموارد","d":"تطبيقات حماية الموارد والحد من التلوث والمحافظة على البيئة","c":"#e8f8e9","q":[{"q":"أي سلوك يقلل تلوث الماء؟","o":["غسل الأدوات الكيميائية في الوادي","إلقاء المخلفات في النهر","ترك النفايات قرب الآبار","عدم رمي الزيوت والنفايات في المصارف والمجاري المائية"],"a":3,"e":"منع وصول الملوثات إلى المياه يحافظ على سلامة الماء والكائنات."},{"q":"كيف نرشد استهلاك الكهرباء؟","o":["فتح النوافذ مع تشغيل التكييف","إطفاء الأجهزة والأنوار عند عدم الحاجة","تشغيل جميع المصابيح نهارًا","ترك الأجهزة تعمل طوال الوقت"],"a":1,"e":"إطفاء الأجهزة غير المستخدمة يقلل استهلاك الطاقة."},{"q":"لماذا نحافظ على الأشجار والغطاء النباتي؟","o":["لأنها لا تؤدي دورًا","لحماية التربة وتوفير موائل للكائنات","لمنع جميع الأمطار","لزيادة انجراف التربة"],"a":1,"e":"يساعد الغطاء النباتي على تثبيت التربة وتوفير الغذاء والمأوى للكائنات."},{"q":"أي تصرف أفضل عند التنزه في منطقة طبيعية؟","o":["إشعال النار قرب النباتات","جمع النفايات وترك المكان نظيفًا","إزعاج الحيوانات","ترك المخلفات"],"a":1,"e":"ترك المكان نظيفًا يحمي الموائل ويقلل التلوث."},{"q":"ما الهدف من حماية الموارد الطبيعية؟","o":["استمرار الاستفادة منها للأجيال الحالية والقادمة","استهلاكها بأسرع وقت","زيادة النفايات","منع الكائنات من العيش"],"a":0,"e":"تساعد المحافظة على الموارد في استمرار توفرها وصون البيئة للأجيال القادمة."}]},{"w":17,"icon":"🏆","t":"مراجعة عامة للمنهج","d":"مراجعة شاملة لموضوعات الخلايا والحياة والأنظمة البيئية وموارد الأرض","c":"#fff4d7","q":[{"q":"أي تركيب ينظم دخول المواد إلى الخلية وخروجها؟","o":["الكروموسوم","النواة","الجدار فقط","الغشاء الخلوي"],"a":3,"e":"الغشاء الخلوي ينظم مرور المواد من الخلية وإليها."},{"q":"ما العملية التي تصنع بها النباتات غذاءها؟","o":["الإخراج","البناء الضوئي","الهضم","التنفس فقط"],"a":1,"e":"البناء الضوئي عملية يصنع بها النبات غذاءه باستخدام الضوء."},{"q":"أي جهاز يضخ الدم؟","o":["الجهاز الدوري","الجهاز الهيكلي","الجهاز الهضمي","الجهاز العصبي"],"a":0,"e":"القلب يضخ الدم عبر الأوعية الدموية."},{"q":"ما اتجاه السهم في السلسلة الغذائية؟","o":["اتجاه الرياح","اتجاه انتقال الطاقة إلى الكائن الذي يتغذى","اتجاه نمو الجذر","اتجاه انتقال التربة"],"a":1,"e":"السهم يوضح انتقال الطاقة من الغذاء إلى المستهلك."},{"q":"أي مورد غير متجدد؟","o":["الشمس","ضوء الشمس","الفحم","الرياح"],"a":2,"e":"الفحم وقود أحفوري غير متجدد."}]},{"w":18,"icon":"🧪","t":"اختبارات شفهية وعملية","d":"تطبيق عملي على المهارات العلمية وموضوعات المنهج","c":"#f0eaff","q":[{"q":"عند استخدام المجهر، ما التصرف الصحيح قبل البدء؟","o":["تثبيت الشريحة وضبط الإضاءة والبدء بالتكبير المناسب","وضع المجهر على حافة الطاولة","تحريك المرآة بعنف","لمس العدسات بالأصابع"],"a":0,"e":"يجب تثبيت الشريحة والتعامل بلطف مع المجهر واتباع تعليمات المعلمة."},{"q":"في تجربة مقارنة نوعين من التربة، ما الذي يجعل المقارنة عادلة؟","o":["تغيير كمية الماء والتربة معًا","عدم تسجيل النتائج","استخدام الكمية نفسها من الماء والتربة بالطريقة نفسها","اختيار النتيجة مسبقًا"],"a":2,"e":"نثبت العوامل الأخرى ونغير العامل المراد اختباره فقط."},{"q":"إذا طلبت المعلمة تصنيف مكونات النظام البيئي، فالشجرة تُعد:","o":["عاملًا غير حي","موردًا معدنيًا","مستهلكًا لاحمًا","عاملًا حيًا ومنتجًا"],"a":3,"e":"الشجرة مخلوق حي يصنع غذاءه، لذا تصنف منتجًا."},{"q":"أي ترتيب يمثل سلسلة غذائية صحيحة؟","o":["أرنب ← عشب ← ثعلب","صخر ← أرنب ← شمس","عشب ← أرنب ← ثعلب","ثعلب ← عشب ← أرنب"],"a":2,"e":"يتغذى الأرنب على العشب، وقد يتغذى الثعلب على الأرنب."},{"q":"ما الذي يجب فعله عند ملاحظة نتيجة غير متوقعة في التجربة؟","o":["تسجيلها والتحقق من خطوات التجربة","تغيير الأرقام","حذفها دون سبب","إخفاؤها"],"a":0,"e":"تسجل البيانات كما هي ثم تراجع خطوات التجربة وتفسر النتائج."}]},{"w":19,"icon":"🎓","t":"الاختبارات النهائية","d":"اختبار ختامي متنوع يغطي موضوعات توزيع المنهج","c":"#eaf6ff","q":[{"q":"أي عبارة صحيحة عن نظرية الخلية؟","o":["الخلايا لا تحتوي مادة وراثية","الخلية وحدة البناء والوظيفة في المخلوقات الحية","كل المخلوقات تتكون من أعضاء فقط","الخلايا لا تنشأ من خلايا"],"a":1,"e":"الخلية هي الوحدة الأساسية في بناء المخلوقات الحية وأداء وظائفها."},{"q":"ما الجزء المسؤول عن امتصاص معظم المغذيات؟","o":["الأمعاء الدقيقة","المريء","الرئتان","القلب"],"a":0,"e":"تُمتص معظم المغذيات المهضومة في الأمعاء الدقيقة."},{"q":"ما دور المحللات في النظام البيئي؟","o":["تحليل البقايا وإعادة المواد إلى البيئة","إنتاج ضوء الشمس","افتراس جميع المنتجات","منع تدوير المواد"],"a":0,"e":"تسهم المحللات في إعادة المواد إلى البيئة بعد تحليل البقايا."},{"q":"أي وصف للتربة الرملية صحيح غالبًا؟","o":["تحتفظ بكل الماء ولا تسمح بمروره","لا تحتوي على حبيبات","هي ماء نقي","يمر الماء خلالها بسرعة نسبيًا"],"a":3,"e":"كبر حبيبات الرمل نسبيًا يجعل الماء يمر بينها بسرعة."},{"q":"أي اختيار يمثل حماية للموارد؟","o":["ترشيد الماء والطاقة وإعادة التدوير","رمي المخلفات في الطبيعة","قطع الأشجار دون تعويض","الإسراف في الماء"],"a":0,"e":"ترشيد الاستهلاك وإعادة التدوير والمحافظة على الغطاء النباتي تحمي الموارد."}]}];
+let appState = JSON.parse(localStorage.getItem("anafesScienceRosterV3") || '{"students":{}}');
+let activeStudent = localStorage.getItem("anafesScienceActive") || "";
+let current = null, qi = 0, earned = 0, answered = false;
+let currentAnswers = [];
+function blankStudent(){return {points:0,done:[],best:{},attempts:[]};}
+function studentData(name=activeStudent){
+  if(!name) return blankStudent();
+  if(!appState.students[name]) appState.students[name]=blankStudent();
+  const d=appState.students[name];
+  if(!Array.isArray(d.attempts)) d.attempts=[];
+  if(!Array.isArray(d.done)) d.done=[];
+  if(!d.best || typeof d.best!=='object') d.best={};
+  return d;
+}
+function save(){
+  if(!activeStudent) return;
+  try{
+    localStorage.setItem("anafesScienceRosterV3",JSON.stringify(appState));
+    localStorage.setItem("anafesScienceActive",activeStudent);
+    updateStats(); renderLeaderboard(); renderTeacherReport();
+    setCloudStatus("🔒 حُفظ التقدم على هذا الآيباد");
+  }catch(err){
+    alert("مساحة التخزين ممتلئة أو غير متاحة. صدّري نسخة احتياطية واحذفي ملفات غير ضرورية.");
+  }
+}
+function setCloudStatus(message){const el=document.getElementById("cloudStatus");if(el)el.textContent=message;}
+function selectStudent(name){
+  if(name) { try { const C=window.AudioContext||window.webkitAudioContext; if(C&&!audioContext) audioContext=new C(); if(audioContext&&audioContext.state==="suspended") audioContext.resume(); } catch(e){} }
+  activeStudent=name;
+  if(name) studentData(name);
+  localStorage.setItem("anafesScienceActive",name);
+  document.getElementById("studentWelcome").textContent=name ? "مرحبًا يا عالمة! 🌟" : "بانتظار اختيار الاسم";
+  drawLevels();
+}
+function updateStats(){
+  const s=studentData();
+  document.getElementById("points").textContent=s.points;
+  document.getElementById("completed").textContent=s.done.length+" / 19";
+  document.getElementById("progressBar").style.width=(s.done.length/19*100)+"%";
+  let rank=!activeStudent?"اختاري اسمك":s.points>=300?"عالمة مبدعة 🏆":s.points>=150?"عالمة متميزة ⭐":s.points>=60?"باحثة نشيطة 🔎":"عالمة مبتدئة";
+  document.getElementById("rank").textContent=rank;
+}
+function drawLevels(){
+  const el=document.getElementById("levels"), s=studentData();
+  el.innerHTML=levels.map((l,i)=>`<button class="level ${s.done.includes(l.w)?'done':''}" style="--tint:${l.c}" onclick="openLesson(${i})">
+    ${s.done.includes(l.w)?'<span class="badge-done">✓</span>':''}
+    <div class="level-top"><span class="level-icon">${l.icon}</span><span class="week">الأسبوع ${l.w}</span></div>
+    <h3>${l.t}</h3><p>${l.d}</p>
+    <div class="level-foot"><span>${l.q.length} أسئلة • تحدّي علمي</span><strong>${s.done.includes(l.w)?'مكتمل ✓':'ابدئي التحدّي ←'}</strong></div>
+  </button>`).join("");
+  updateStats(); renderLeaderboard();
+}
+function renderLeaderboard(){
+  const body=document.getElementById("leaderboardBody");
+  if(!body) return;
+  const rows=roster.map(name=>({name,...(appState.students[name]||blankStudent())}))
+    .sort((a,b)=>b.points-a.points || b.done.length-a.done.length || a.name.localeCompare(b.name,'ar'));
+  body.innerHTML=`<table class="rank-table"><thead><tr><th>المركز</th><th>اسم الطالبة</th><th>النقاط</th><th>المراحل</th></tr></thead><tbody>
+  ${rows.map((s,i)=>`<tr class="${s.name===activeStudent?'me':''}"><td class="rank-no">${i+1}</td><td>${s.name}</td><td>${s.points}</td><td>${s.done.length} / 19</td></tr>`).join("")}
+  </tbody></table>`;
+}
+function openLesson(i){
+  if(!activeStudent){alert("اختاري اسمك من قائمة الطالبات أولًا حتى تُحفظ نقاطك.");document.getElementById("studentSelect").focus();return;}
+  current=i;qi=0;earned=0;answered=false;currentAnswers=[];
+  document.getElementById("overlay").classList.add("show");
+  document.getElementById("modalTitle").textContent=levels[i].icon+" الأسبوع "+levels[i].w+" • "+levels[i].t;
+  renderQuestion();
+}
+function renderQuestion(){
+  const l=levels[current],q=l.q[qi];
+  answered=false;
+  document.getElementById("modalBody").innerHTML=`
+  <div class="qmeta"><span>الطالبة: ${activeStudent}</span><span>السؤال ${qi+1} من ${l.q.length}</span></div>
+  <div class="qtrack"><span style="width:${qi/l.q.length*100}%"></span></div>
+  <div class="question">${q.q}</div>
+  <div class="answers">${q.o.map((o,j)=>`<button class="answer" onclick="choose(${j})">${["أ","ب","ج","د"][j]}. ${o}</button>`).join("")}</div>
+  <div class="feedback" id="feedback"></div>
+  <div class="modal-actions"><button class="secondary" onclick="closeModal()">إنهاء لاحقًا</button><button class="next" id="nextBtn" onclick="nextQuestion()" disabled>${qi===l.q.length-1?"عرض النتيجة":"السؤال التالي ←"}</button></div>`;
+}
+function choose(j){
+  if(answered)return;answered=true;
+  const q=levels[current].q[qi],buttons=[...document.querySelectorAll(".answer")];
+  buttons.forEach((b,k)=>{b.disabled=true;if(k===q.a)b.classList.add("correct");else if(k===j)b.classList.add("wrong");});
+  const good=j===q.a;
+  playTone(good?"correct":"wrong");
+  currentAnswers.push({question:q.q,selected:q.o[j],correctAnswer:q.o[q.a],correct:good,explanation:q.e});
+  if(good){earned++;studentData().points+=10;save();}
+  const fb=document.getElementById("feedback");
+  fb.className="feedback show "+(good?"good":"bad");
+  fb.innerHTML=(good?"🌟 إجابة صحيحة! أحسنتِ.":"💡 ليست الإجابة الصحيحة، لا بأس!")+`<br>${q.e}`;
+  document.getElementById("nextBtn").disabled=false;
+}
+function nextQuestion(){
+  if(!answered)return;
+  if(qi<levels[current].q.length-1){qi++;renderQuestion();return;}
+  finishLesson();
+}
+function finishLesson(){
+  playTone("finish");
+  const l=levels[current],total=l.q.length,percent=Math.round(earned/total*100),s=studentData();
+  if(!s.done.includes(l.w))s.done.push(l.w);
+  s.best[l.w]=Math.max(s.best[l.w]||0,earned);
+  s.attempts.push({date:new Date().toISOString(),level:l.w,title:l.t,correct:earned,total:total,points:earned*10,answers:currentAnswers.slice()});
+  save();drawLevels();
+  document.getElementById("modalBody").innerHTML=`<div class="result">
+    <div class="big">${percent===100?"🏆":percent>=60?"🌟":"💪"}</div>
+    <h2>${percent===100?"مذهل! إجابات كاملة":percent>=60?"أحسنتِ يا عالمة!":"محاولة رائعة!"}</h2>
+    <div class="result-score">${earned} من ${total} إجابات صحيحة</div>
+    <p>يا <strong>${activeStudent}</strong>، حصلتِ على <strong>${earned*10} نقاط</strong> في هذا التحدّي.<br>${percent>=60?"واصلي التقدم في خريطة المنافسة.":"راجعي الشرح ثم أعيدي التحدّي لتثبتي معلوماتك."}</p>
+    <div class="modal-actions"><button class="secondary" onclick="closeModal()">العودة للخريطة</button><button class="next" onclick="openLesson(${current})">إعادة التحدّي ↻</button></div>
+    ${s.done.length===19?'<button class="primary" style="margin-top:18px" onclick="printCertificate()">اطبعي شهادة الإنجاز 🏅</button>':''}
+  </div>`;
+}
+function closeModal(){document.getElementById("overlay").classList.remove("show");}
+function resetProgress(){
+  if(!activeStudent){alert("اختاري اسم الطالبة أولًا.");return;}
+  if(confirm("هل تريدين مسح نقاط ومراحل "+activeStudent+" فقط والبدء من جديد؟")){
+    appState.students[activeStudent]=blankStudent();save();drawLevels();
+  }
+}
+function printCertificate(){
+  document.getElementById("certificateStudent").textContent=activeStudent;
+  window.print();
+}
+function init(){
+  const select=document.getElementById("studentSelect");
+  select.innerHTML='<option value="">— اختاري اسم الطالبة من القائمة —</option>'+roster.map(n=>`<option value="${n}">${n}</option>`).join("");
+  if(roster.includes(activeStudent))select.value=activeStudent;else activeStudent="";
+  selectStudent(activeStudent);
+  setCloudStatus("🔒 الحفظ محلي على هذا الآيباد فقط");
+  renderTeacherReport();
+}
+function allAttempts(){return roster.flatMap(name=>(studentData(name).attempts||[]).map(a=>({...a,student:name}))).sort((a,b)=>b.date.localeCompare(a.date));}
+function renderTeacherReport(){
+ const summary=document.getElementById('teacherSummary'), report=document.getElementById('teacherReport');
+ if(!summary||!report)return;
+ const totalStudents=roster.filter(n=>(studentData(n).attempts||[]).length>0).length;
+ const attempts=allAttempts(); const totalCorrect=attempts.reduce((x,a)=>x+(a.correct||0),0); const totalQs=attempts.reduce((x,a)=>x+(a.total||0),0);
+ const totalPoints=roster.reduce((x,n)=>x+(Number(studentData(n).points)||0),0);
+ summary.innerHTML=`<div class="teacher-card"><b>${totalStudents}</b><small>طالبات شاركن</small></div><div class="teacher-card"><b>${attempts.length}</b><small>محاولات مسجلة</small></div><div class="teacher-card"><b>${totalPoints}</b><small>مجموع النقاط</small></div><div class="teacher-card"><b>${totalQs?Math.round(totalCorrect/totalQs*100):0}%</b><small>نسبة الإجابات الصحيحة</small></div>`;
+ const rows=roster.map(name=>{const d=studentData(name),at=d.attempts||[],c=at.reduce((x,a)=>x+(a.correct||0),0),q=at.reduce((x,a)=>x+(a.total||0),0);return {name,points:d.points||0,done:d.done.length,attempts:at.length,percent:q?Math.round(c/q*100):0};}).sort((a,b)=>b.points-a.points);
+ report.innerHTML=`<h3>ملخص أداء الطالبات</h3><table><thead><tr><th>الطالبة</th><th>النقاط</th><th>المراحل مكتملة</th><th>المحاولات</th><th>دقة الإجابة</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.name}</td><td>${r.points}</td><td>${r.done}/19</td><td>${r.attempts}</td><td>${r.percent}%</td></tr>`).join('')}</tbody></table><h3>سجل المحاولات وتحليل الأخطاء</h3>${attempts.length?attempts.slice(0,40).map(a=>`<div style="border:1px solid #dceaf5;border-radius:10px;padding:10px;margin:10px 0;break-inside:avoid"><strong>${a.student}</strong> — ${a.title}<br><small>${new Date(a.date).toLocaleString('ar-SA')} | ${a.correct}/${a.total} صحيحة | ${a.points} نقطة</small>${(a.answers||[]).map((z,i)=>`<p style="margin:6px 0;font-size:12px">${i+1}. ${z.correct?'✓':'✗'} ${z.question}<br>إجابة الطالبة: ${z.selected}<br>الإجابة الصحيحة: ${z.correctAnswer}${!z.correct?'<br>التوضيح: '+z.explanation:''}</p>`).join('')}</div>`).join(''):'<p>لا توجد محاولات محفوظة بعد. ستظهر النتائج هنا بعد حل الطالبات.</p>'}`;
+}
+function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+function exportBackup(){const data={app:'أنافس بعلمي',version:1,exportedAt:new Date().toISOString(),roster,appState};downloadBlob(new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'}),'anafes-belmi-backup.json');}
+function exportCSV(){const rows=[['اسم الطالبة','النقاط','المراحل المكتملة','عدد المحاولات','الإجابات الصحيحة','إجمالي الأسئلة','نسبة الصحة']];roster.forEach(name=>{const d=studentData(name),a=d.attempts||[],c=a.reduce((x,z)=>x+(z.correct||0),0),q=a.reduce((x,z)=>x+(z.total||0),0);rows.push([name,d.points||0,d.done.length,a.length,c,q,q?Math.round(c/q*100)+'%':'0%']);});const csv='﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');downloadBlob(new Blob([csv],{type:'text/csv;charset=utf-8'}),'تحليل-نتائج-أنافس-بعلمي.csv');}
+function importBackup(event){const file=event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!data.appState||!data.appState.students)throw new Error('ملف غير صالح');if(!confirm('سيتم استبدال النتائج الحالية بالنسخة الاحتياطية. هل تريدين المتابعة؟'))return;appState=data.appState;localStorage.setItem('anafesScienceRosterV3',JSON.stringify(appState));renderTeacherReport();drawLevels();alert('تمت استعادة النتائج بنجاح.');}catch(e){alert('تعذر قراءة النسخة الاحتياطية.');}};reader.readAsText(file);event.target.value='';}
+function printTeacherReport(){renderTeacherReport();window.print();}
+init();
+</script>
+</body>
+</html>
